@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفسير سورة الفلق</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                        quran: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        quran: {
+                            main: '#b91c1c', // red-700
+                            dark: '#f87171', // red-400
+                            evidence: '#4338ca', // indigo-700
+                            evidenceDark: '#818cf8', // indigo-400
+                        },
+                        apple: {
+                            bg: '#fbfbfd',
+                            card: '#ffffff',
+                            text: '#1d1d1f',
+                            subtext: '#86868b',
+                            border: '#d2d2d7',
+                            darkBg: '#000000',
+                            darkCard: '#1c1c1e',
+                            darkText: '#f5f5f7',
+                            darkBorder: '#38383a'
+                        }
+                    },
+                    boxShadow: {
+                        'apple': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --scale-factor: 1;
+        }
+        
+        body {
+            font-size: calc(1rem * var(--scale-factor));
+            background-color: theme('colors.apple.bg');
+            color: theme('colors.apple.text');
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dark body {
+            background-color: theme('colors.apple.darkBg');
+            color: theme('colors.apple.darkText');
+        }
+
+        /* Typography Scaling via CSS Variables */
+        h1.page-title { font-size: calc(clamp(28px, 4vw, 44px) * var(--scale-factor)); }
+        .quran-main { font-size: calc(clamp(31px, 4vw, 46px) * var(--scale-factor)); line-height: 2; }
+        .quran-passage { font-size: calc(clamp(26px, 3vw, 35px) * var(--scale-factor)); line-height: 2; }
+        .part-heading { font-size: calc(clamp(27px, 3vw, 36px) * var(--scale-factor)); }
+        .section-heading { font-size: calc(clamp(22px, 2.5vw, 28px) * var(--scale-factor)); }
+        .sub-heading { font-size: calc(clamp(18px, 2vw, 21px) * var(--scale-factor)); }
+        .body-text { font-size: calc(clamp(17.5px, 2vw, 19px) * var(--scale-factor)); line-height: 1.8; }
+        .quran-evidence { font-size: calc(clamp(22px, 2.5vw, 27px) * var(--scale-factor)); line-height: 2; }
+        
+        /* Details/Summary Styling */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        /* Hide scrollbar for nav but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glass-header {
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        .dark .glass-header {
+            background: rgba(28, 28, 30, 0.8);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900 dark:selection:bg-indigo-900 dark:selection:text-indigo-100">
+
+    <!-- Header 1: Controls -->
+    <header class="glass-header fixed top-0 w-full z-50 border-b border-apple-border dark:border-apple-darkBorder transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <h1 class="font-bold text-lg md:text-xl truncate mr-2">تفسير سورة الفلق</h1>
+            
+            <div class="flex items-center gap-2 md:gap-4 ltr:flex-row-reverse">
+                <!-- Text Size Controls -->
+                <div class="flex items-center bg-gray-100 dark:bg-gray-800 rounded-full p-1">
+                    <button id="btn-text-decrease" class="p-1.5 rounded-full hover:bg-white dark:hover:bg-gray-700 transition-colors" aria-label="تصغير الخط">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                    </button>
+                    <button id="btn-text-reset" class="px-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="استعادة الخط الافتراضي">ع</button>
+                    <button id="btn-text-increase" class="p-1.5 rounded-full hover:bg-white dark:hover:bg-gray-700 transition-colors" aria-label="تكبير الخط">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Lingusitic Details Toggle -->
+                <button id="btn-toggle-linguistics" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-sm font-medium hidden sm:block" aria-label="إظهار التفاصيل اللغوية">
+                    إظهار اللغة
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="btn-theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="تبديل المظهر">
+                    <!-- Sun icon for dark mode (to switch to light) -->
+                    <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <!-- Moon icon for light mode (to switch to dark) -->
+                    <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header 2: Navigation -->
+    <nav class="glass-header fixed top-16 w-full z-40 border-b border-apple-border dark:border-apple-darkBorder transition-colors duration-300 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4">
+            <ul class="flex items-center gap-6 overflow-x-auto no-scrollbar py-3 text-sm font-medium whitespace-nowrap">
+                <li><a href="#part-1" class="nav-link block py-1 text-apple-subtext hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">البداية</a></li>
+                <li><a href="#sec-meanings" class="nav-link block py-1 text-apple-subtext hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">المعاني</a></li>
+                <li><a href="#sec-virtues" class="nav-link block py-1 text-apple-subtext hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">الفضائل</a></li>
+                <li><a href="#sec-benefits" class="nav-link block py-1 text-apple-subtext hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">الفوائد</a></li>
+                <li><a href="#sec-revelation" class="nav-link block py-1 text-apple-subtext hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">سبب النزول</a></li>
+                <li><a href="#part-3" class="nav-link block py-1 text-apple-subtext hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">النص كاملًا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 pt-40 pb-24">
+
+        <!-- ========================================== -->
+        <!-- PART ONE: مختصر التفسير                    -->
+        <!-- ========================================== -->
+        <section id="part-1" class="scroll-mt-32 mb-20">
+            <div class="text-center mb-12">
+                <h2 class="part-heading font-bold text-indigo-900 dark:text-indigo-300 mb-4">مختصر التفسير</h2>
+                <div class="w-16 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Complete Surah Display -->
+            <div class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple p-8 md:p-12 mb-10 text-center border border-apple-border/50 dark:border-apple-darkBorder/50">
+                <h3 class="section-heading font-bold text-gray-500 dark:text-gray-400 mb-6 font-sans">سورة الفلق</h3>
+                <p class="font-quran quran-main text-quran-main dark:text-quran-dark text-center leading-loose">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ<br>
+                    ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾
+                </p>
+            </div>
+
+            <!-- Introductory Elements -->
+            <div class="space-y-6 mb-12">
+                <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-2xl p-6 border border-indigo-100 dark:border-indigo-800/30">
+                    <h3 class="font-bold text-indigo-800 dark:text-indigo-300 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        بين يدي السورة
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 body-text text-gray-700 dark:text-gray-300">
+                        <li>السورة مكية على الراجح، وعدد آياتها خمس آيات.</li>
+                        <li>تُسمى مع سورة الناس: <strong>المعوذتين</strong>، ومع سورة الإخلاص: <strong>المعوذات</strong> و <strong>القلاقل</strong> (لابتداءها بـ "قل").</li>
+                        <li>الغرض الأكبر منها: تعويذ المسلم بالله سبحانه وتحصينه من الشرور والسحر والعين، وحاجة المسلم إليها أعظم من حاجته للطعام والشراب.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Verse by Verse Tafsir -->
+            <div class="space-y-12">
+                
+                <!-- Passage 1 -->
+                <article class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple overflow-hidden border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <div class="bg-gray-50/50 dark:bg-gray-800/30 p-6 md:p-8 text-center border-b border-apple-border/50 dark:border-apple-darkBorder/50">
+                        <p class="font-quran quran-passage text-quran-main dark:text-quran-dark">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-8">
+                        
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">المعنى</h4>
+                            <p class="body-text">أعتصم وألتجئ بالرب العظيم القادر على شق الشيء من الشيء وإخراجه وإظهاره (كشق الصبح من الليل، والحب من البذور)؛ فهو القادر سبحانه على أن يشق المريض من مرضه ويخرجه منه، وأن يخرج المسحور والمعيون مما هما فيه من الأذى إلى كل خير.</p>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">معاني الكلمات</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>أَعُوذُ:</strong> أعتصم وألتجئ.</li>
+                                <li><strong>الرب:</strong> المالك، المربي، المتعهد، الذي ربّى خلقه بنعمه.</li>
+                                <li><strong>الفلق:</strong> الشق. وقيل هو اسم للشيء المفلوق أي المخلوق. وقيل الصبح.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">الأقوال في تفسير (الفلق)</h4>
+                            <ul class="space-y-3 body-text">
+                                <li><span class="font-bold">القول الأول:</span> الشق (وهو الأصل في اللغة).</li>
+                                <li><span class="font-bold">القول الثاني:</span> الصبح (لأنه من أعظم ما يظهر فيه معنى الانفلاق).</li>
+                                <li><span class="font-bold">القول الثالث:</span> المفلوقات والمخلوقات كلها.</li>
+                                <li><span class="font-bold">القول الرابع:</span> الليل (وهو من تفسير الشيء ببعضه).</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element bg-amber-50 dark:bg-amber-900/10 p-5 rounded-xl border border-amber-100 dark:border-amber-800/30">
+                            <h4 class="sub-heading font-bold text-amber-800 dark:text-amber-400 mb-3">النكت البلاغية</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>إضافة الرب إلى الفلق:</strong> فيها تفاؤل، وتذكير بالنور بعد الظلمة، والسعة بعد الضيق، والفرج بعد الكربة.</li>
+                                <li><strong>الإفراد في قوله (قُلْ أَعُوذُ):</strong> الخطاب موجه للنبي ﷺ ولأمته تبعاً. والمجيء بضمير المفرد يجعل المسلم يستشعر أنه مخاطب شخصياً، ومكلف بتحمل مسؤولية نجاة نفسه وتحصينها.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- Passage 2 -->
+                <article class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple overflow-hidden border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <div class="bg-gray-50/50 dark:bg-gray-800/30 p-6 md:p-8 text-center border-b border-apple-border/50 dark:border-apple-darkBorder/50">
+                        <p class="font-quran quran-passage text-quran-main dark:text-quran-dark">﴿مِنْ شَرِّ مَا خَلَقَ﴾</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-8">
+                        
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">المعنى</h4>
+                            <p class="body-text">استعاذة عامة من شر جميع مخلوقاته؛ من الإنس، والجن (من أذاهم ووسوستهم)، والحيوانات (كالسم واللدغ والافتراس)، والجمادات (كالحرائق والزلازل).</p>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">معاني الكلمات</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>الشر:</strong> خلاف الخير.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element bg-amber-50 dark:bg-amber-900/10 p-5 rounded-xl border border-amber-100 dark:border-amber-800/30">
+                            <h4 class="sub-heading font-bold text-amber-800 dark:text-amber-400 mb-3">النكت البلاغية</h4>
+                            <p class="body-text">جاء لفظ الآية في غاية البلاغة؛ إذ يستعيذ العبد بخالق المخلوقات من شر هذه المخلوقات. وهذا يبعث الطمأنينة؛ ليقينه أن الخالق قادر على دفع شرها. ولذا لم يقل "من شر المخلوقات" بل قال ﴿مَا خَلَقَ﴾ لإثبات تحكمه سبحانه فيها.</p>
+                        </div>
+
+                        <details class="linguistic-details group">
+                            <summary class="cursor-pointer bg-gray-100 dark:bg-gray-800 p-3 rounded-lg font-bold text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex justify-between items-center">
+                                تفاصيل لغوية متقدمة
+                                <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </summary>
+                            <div class="p-4 mt-2 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <ul class="list-disc list-inside space-y-2 body-text text-sm">
+                                    <li><strong>استعمال كلمة (الشر):</strong> تأتي في اللغة على وجهين: الأول: بمعنى خلاف الخير (كما في هذه الآية). الثاني: أن تأتي اسم تفضيل بمعنى "أشرّ" كقوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ﴾</span>.</li>
+                                    <li><strong>إعراب (مَا):</strong> تحتمل وجهين: إما أن تكون اسماً موصولاً (بمعنى: من شر الذي خلقه)، أو حرفاً مصدرياً (بمعنى: من شر خلقه). وكلاهما يؤول لمعنى واحد.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- Passage 3 -->
+                <article class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple overflow-hidden border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <div class="bg-gray-50/50 dark:bg-gray-800/30 p-6 md:p-8 text-center border-b border-apple-border/50 dark:border-apple-darkBorder/50">
+                        <p class="font-quran quran-passage text-quran-main dark:text-quran-dark">﴿وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ﴾</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-8">
+                        
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">المعنى</h4>
+                            <p class="body-text">الاستعاذة من شر الظلام وما يحدث فيه من الشرور الحسية (كالسباع واللصوص)، والظلام المعنوي (كغفلة القلب بالمعاصي).</p>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">معاني الكلمات</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>غَاسِقٍ:</strong> المظلم. وأصل مادة (غسق) في اللغة تدل على الإظلام، وتأتي بمعنى السيلان.</li>
+                                <li><strong>وَقَبَ:</strong> دخل وأظلم، أو غاب.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">الأقوال في تفسير (الغاسق)</h4>
+                            <ul class="space-y-3 body-text">
+                                <li><span class="font-bold">القول الأول (القمر):</span> لحديث عائشة رضي الله عنها حين نظر النبي ﷺ للقمر وقال لها أن تستعيذ منه. وعلى هذا فمعنى ﴿وَقَبَ﴾: أي غاب، لأن غيابه سبب لازدياد الظلمة. (وهذا تفسير بالسبب).</li>
+                                <li><span class="font-bold">القول الثاني (الليل):</span> ومعنى ﴿وَقَبَ﴾: أي دخل وأظلم. (وهذا تفسير بالمحل).</li>
+                                <li><strong>الترجيح والتوجيه:</strong> الخلاف هنا من باب اختلاف التنوع لا التضاد؛ فالسلف يفسرون تارة بالسبب وتارة بالمحل.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element bg-amber-50 dark:bg-amber-900/10 p-5 rounded-xl border border-amber-100 dark:border-amber-800/30">
+                            <h4 class="sub-heading font-bold text-amber-800 dark:text-amber-400 mb-3">النكت البلاغية</h4>
+                            <p class="body-text">التنكير في قوله ﴿غَاسِقٍ﴾ مقصود؛ لأن ليس كل ظلام شراً، فبعض الظلام خير كوقت النوم والراحة والصلاة، فجاءت الاستعاذة من الغاسق الشرير بالتنكير.</p>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- Passage 4 -->
+                <article class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple overflow-hidden border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <div class="bg-gray-50/50 dark:bg-gray-800/30 p-6 md:p-8 text-center border-b border-apple-border/50 dark:border-apple-darkBorder/50">
+                        <p class="font-quran quran-passage text-quran-main dark:text-quran-dark">﴿وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ﴾</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-8">
+                        
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">المعنى</h4>
+                            <p class="body-text">الاستعاذة من السحر قُليله وكثيره، ومن السحرة ذكوراً وإناثاً. وخُصت السواحر بالذكر لأنهن تاريخياً أكثر استعمالاً وعملاً به، أو لأن المراد "الأنفس الخبيثة النفاثات" فيشمل الجنسين.</p>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">معاني الكلمات</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>النَّفَّاثَاتِ:</strong> الساحرات. والنفث هو إخراج هواء من الفم بلا ريق (أقل من التفل).</li>
+                                <li><strong>الْعُقَدِ:</strong> جمع عقدة، وهي الخيوط أو الشعر التي يعقدها السحرة وينفثون فيها لتثبيت سحرهم.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element bg-amber-50 dark:bg-amber-900/10 p-5 rounded-xl border border-amber-100 dark:border-amber-800/30">
+                            <h4 class="sub-heading font-bold text-amber-800 dark:text-amber-400 mb-3">النكت البلاغية</h4>
+                            <p class="body-text">جاءت كلمة ﴿النَّفَّاثَاتِ﴾ معرفة (بأل)، بخلاف غاسق وحاسد؛ والسر في ذلك أن كل نفاثة بالسحر فهي شريرة لا خير فيها، فالحكم عام فيها يستوجب التعريف.</p>
+                        </div>
+
+                        <details class="linguistic-details group">
+                            <summary class="cursor-pointer bg-gray-100 dark:bg-gray-800 p-3 rounded-lg font-bold text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex justify-between items-center">
+                                تفاصيل لغوية متقدمة
+                                <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </summary>
+                            <div class="p-4 mt-2 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <ul class="list-disc list-inside space-y-2 body-text text-sm">
+                                    <li><strong>النفاثات:</strong> جمع نفاثة، وهي صيغة مبالغة على وزن (فعّالة)، من الفعل: نفث ينفث نفثاً. والخطأ الشائع قراءتها (النفاذات) بالذال، والصواب بالثاء.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- Passage 5 -->
+                <article class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple overflow-hidden border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <div class="bg-gray-50/50 dark:bg-gray-800/30 p-6 md:p-8 text-center border-b border-apple-border/50 dark:border-apple-darkBorder/50">
+                        <p class="font-quran quran-passage text-quran-main dark:text-quran-dark">﴿وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾</p>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-8">
+                        
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">المعنى</h4>
+                            <p class="body-text">الاستعاذة من شر من يكره نعمة الله على غيره إذا أظهر حسده وأمضاه، سواء بأسباب نفسية كالعين، أو حسية كالتآمر والنميمة لإزالة النعمة.</p>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-indigo-700 dark:text-indigo-400 mb-3">معاني الكلمات</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>حَاسِدٍ:</strong> الذي يكره نعمة الله على غيره ويتمنى زوالها (سواء تمناها لنفسه أم لا).</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element">
+                            <h4 class="sub-heading font-bold text-teal-700 dark:text-teal-400 mb-3">الفوائد الإيمانية والتربوية</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li>شر الحسد عظيم، وهو أول معصية عُصي الله بها في السماء (حسد إبليس لآدم)، وفي الأرض (حسد قابيل لهابيل).</li>
+                                <li>فضل سلامة الصدر؛ فهي من أعظم أسباب دخول الجنة (كما في قصة الصحابي الذي بشره النبي ﷺ بالجنة لسلامة صدره).</li>
+                            </ul>
+                        </div>
+
+                        <div class="tafsir-element bg-amber-50 dark:bg-amber-900/10 p-5 rounded-xl border border-amber-100 dark:border-amber-800/30">
+                            <h4 class="sub-heading font-bold text-amber-800 dark:text-amber-400 mb-3">النكت البلاغية</h4>
+                            <ul class="list-disc list-inside space-y-2 body-text">
+                                <li><strong>التقييد بقوله (إِذَا حَسَدَ):</strong> لأن الإنسان لا يكاد يسلم من ورود الحسد في نفسه، ولا يأثم بمجرد ذلك ما لم يظهره ويمضه ويسعَ في أذى المحسود.</li>
+                                <li><strong>التنكير في (حَاسِدٍ):</strong> لأن الحسد منه ما هو مباح وخير وهو "الغبطة" (تمني مثل النعمة دون زوالها)، فجاءت الاستعاذة من الحاسد الشرير بتنكيره.</li>
+                            </ul>
+                        </div>
+
+                        <details class="linguistic-details group">
+                            <summary class="cursor-pointer bg-gray-100 dark:bg-gray-800 p-3 rounded-lg font-bold text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex justify-between items-center">
+                                تفاصيل لغوية متقدمة
+                                <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </summary>
+                            <div class="p-4 mt-2 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <ul class="list-disc list-inside space-y-2 body-text text-sm">
+                                    <li><strong>حاسد:</strong> اسم فاعل من الفعل (حَسَدَ يَحْسُدُ حَسَداً).</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                    </div>
+                </article>
+
+                <!-- General Surah Rhetoric Card -->
+                <article class="bg-slate-100 dark:bg-slate-800/80 rounded-2xl p-6 md:p-8 mt-8 border border-slate-200 dark:border-slate-700">
+                    <h4 class="sub-heading font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        لطائف بلاغية عامة في السورة
+                    </h4>
+                    <ul class="list-disc list-inside space-y-3 body-text text-slate-700 dark:text-slate-300">
+                        <li><strong>تناسب الفواصل:</strong> فواصل السورة مقلقلة وقوية (الفلق، خلق، وقب، عقد، حسد)، وهي تناسب قوة الاستعاذة وطرد الشرور.</li>
+                        <li><strong>التخصيص بعد التعميم:</strong> ذكر الغاسق والنفاثات والحاسد بعد الاستعاذة العامة ﴿مِنْ شَرِّ مَا خَلَقَ﴾ تنبيهاً على أهميتها وخطورتها.</li>
+                        <li><strong>التكرار:</strong> تكرار لفظ ﴿شَرِّ﴾ أربع مرات للتأكيد على أنها شرور مختلفة ومستقلة ينبغي الاستعاذة من كل واحد منها.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- PART TWO: التصنيف الموضوعي                -->
+        <!-- ========================================== -->
+        <section id="part-2" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="part-heading font-bold text-indigo-900 dark:text-indigo-300 mb-4">التصنيف الموضوعي</h2>
+                <div class="w-16 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="space-y-8">
+                
+                <!-- المعاني -->
+                <div id="sec-meanings" class="scroll-mt-32 bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple p-6 md:p-8 border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <h3 class="section-heading font-bold text-indigo-700 dark:text-indigo-400 mb-5 border-b pb-3 border-gray-100 dark:border-gray-800">المعاني</h3>
+                    <ul class="space-y-4 body-text">
+                        <li><strong>أعوذ:</strong> أعتصم وألتجئ.</li>
+                        <li><strong>الرب:</strong> المالك، المربي، المتعهد، الذي ربّى خلقه بنعمه.</li>
+                        <li><strong>الفلق:</strong> الشق، أو المخلوقات المفلوقة، وقيل الصبح.</li>
+                        <li><strong>الشر:</strong> خلاف الخير.</li>
+                        <li><strong>غاسق:</strong> المظلم.</li>
+                        <li><strong>وقب:</strong> دخل وأظلم، أو غاب.</li>
+                        <li><strong>النفاثات:</strong> الساحرات اللاتي ينفثن بلا ريق.</li>
+                        <li><strong>العقد:</strong> ما يعقده السحرة من خيوط وشعر للنفث فيها.</li>
+                        <li><strong>حاسد:</strong> من يكره نعمة الله على غيره ويتمنى زوالها.</li>
+                    </ul>
+                </div>
+
+                <!-- الفضائل -->
+                <div id="sec-virtues" class="scroll-mt-32 bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple p-6 md:p-8 border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <h3 class="section-heading font-bold text-indigo-700 dark:text-indigo-400 mb-5 border-b pb-3 border-gray-100 dark:border-gray-800">الفضائل</h3>
+                    <ul class="space-y-4 body-text">
+                        <li><strong>الرقية والشفاء:</strong> كان النبي ﷺ إذا اشتكى قرأ على نفسه بالمعوذات وينفث.</li>
+                        <li><strong>التحصين:</strong> لم يتعوذ الناس بمثلهن، وهما حرز من شرور الإنس والجن والسحر والعين.</li>
+                        <li><strong>فضلها اليومي:</strong> تُقرأ في أذكار الصباح والمساء، ودبر الصلوات، وعند النوم.</li>
+                        <li><strong>ختم المصحف بهما:</strong> لعل من أسرار ذلك أنهما دعاء واستعاذة شاملة بعد قراءة القرآن.</li>
+                    </ul>
+                </div>
+
+                <!-- الفوائد -->
+                <div id="sec-benefits" class="scroll-mt-32 bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple p-6 md:p-8 border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <h3 class="section-heading font-bold text-indigo-700 dark:text-indigo-400 mb-5 border-b pb-3 border-gray-100 dark:border-gray-800">الفوائد</h3>
+                    <ul class="space-y-4 body-text">
+                        <li><strong>دوام الافتقار:</strong> حاجة المسلم للاستعاذة بهاتين السورتين لا تنفك في كل وقت، وهي أشد من حاجته للطعام.</li>
+                        <li><strong>التحرز في الليل:</strong> أكثر الشرور والشياطين وأهل الغفلة ينتشرون بالليل، لذا أُمرنا بكف الصبيان وإغلاق الأبواب.</li>
+                        <li><strong>العين بغير حسد:</strong> قد تخرج العين بلا حسد بمجرد الإعجاب والغفلة عن ذكر الله، فينبغي التبريك.</li>
+                        <li><strong>وسائل السلامة من شر الحساد:</strong> تقوى الله والتوكل عليه. حفظ حدود الله. إخفاء النعمة عمن يُظن حسده (كما أوصى يعقوب يوسف). الإحسان إلى الحاسد لكف أذاه. التعوذ بالمعوذات. الانشغال عن التفكير في الحاسد.</li>
+                        <li><strong>مجاهدة النفس:</strong> من وجد في نفسه حسداً فليجاهدها وليعلم أنه معترض على قدر الله.</li>
+                        <li><strong>شمول الاستعاذة:</strong> تشمل الاستعاذة من: شر العمل نفسه لئلا يقع فيه المسلم، وشر الأذى الواقع عليه من غيره، وشر إثم الوقوع في المعصية.</li>
+                    </ul>
+                </div>
+
+                <!-- سبب النزول -->
+                <div id="sec-revelation" class="scroll-mt-32 bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple p-6 md:p-8 border border-apple-border/50 dark:border-apple-darkBorder/50">
+                    <h3 class="section-heading font-bold text-indigo-700 dark:text-indigo-400 mb-5 border-b pb-3 border-gray-100 dark:border-gray-800">سبب النزول ومناسبات السورة</h3>
+                    <ul class="space-y-4 body-text">
+                        <li><strong>قصة السحر:</strong> لما سحر اليهودي لبيد بن الأعصم النبي ﷺ، أتاه جبريل بالمعوذتين فرقى النبي ﷺ بهما فشفاه الله. وهذا أثر في بشريته ﷺ لا في تبليغ الوحي.</li>
+                        <li><strong>محاولة قريش:</strong> قيل إن قريشاً أرادت أن تصيب النبي ﷺ بالعين فأنزل الله السورتين. (والراجح أنهما مكيتان).</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- PART THREE: النص كاملًا                     -->
+        <!-- ========================================== -->
+        <section id="part-3" class="scroll-mt-32">
+            <div class="text-center mb-12">
+                <h2 class="part-heading font-bold text-indigo-900 dark:text-indigo-300 mb-4">النص كاملًا</h2>
+                <div class="w-16 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-apple-card dark:bg-apple-darkCard rounded-2xl shadow-apple p-6 md:p-10 border border-apple-border/50 dark:border-apple-darkBorder/50">
+                
+                <div class="prose prose-lg dark:prose-invert max-w-none body-text space-y-6">
+                    
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">المقدمة وفضائل السورة</h3>
+                    <p>بسم الله الرحمن الرحيم</p>
+                    <p>الحمد لله رب العالمين، والصلاة والسلام على نبينا محمد، وعلى آله وأصحابه أجمعين، أما بعد:</p>
+                    <p>فحياكم الله وبياكم في لقاء جديد من لقاءاتنا في تدبر كلام الله سبحانه وتعالى بما تيسر، مع التركيز على ما يتعلق باللغة العربية. نحن في مساء الأحد الثالث والعشرين من ذي القعدة سنة سبع وأربعين وأربعمائة وألف، ونتكلم في هذا اللقاء على سورة الفلق.</p>
+                    <p>ومن أشهر الأخطاء التي تقع فيها قراءة بعضهم قوله تعالى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ﴾</span>، فيقولون: النفاذات، ظنًّا منهم أنها من النفوذ أو النفاذ، والصواب: النفاثات، من النفث.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">فضائل سورتي الفلق والناس</h4>
+                    <p>سورة الفلق وسورة الناس بعدها تُسميان: المعوذتين.</p>
+                    <p>وقد جاءت في فضلهما أحاديث عدة، من ذلك ما جاء في الصحيحين عن أم المؤمنين عائشة بنت أبي بكر رضي الله عنها:</p>
+                    <blockquote class="border-r-4 border-indigo-500 pr-4 italic bg-gray-50 dark:bg-gray-800/50 p-4 rounded-l-lg">
+                        «أن النبي ﷺ كان إذا اشتكى قرأ على نفسه بالمعوذات، وينفث، فلما اشتد وجعه كنت أقرأ عليه، وأمسح عنه بيده؛ رجاء بركتها».
+                    </blockquote>
+                    <p>ومن الواضح أن الغرض الأكبر من هاتين السورتين هو تعويذ المسلم بالله سبحانه وتعالى؛ ولذلك احتوتا صراحة على لفظ الاستعاذة: <span class="font-quran text-quran-main dark:text-quran-dark">﴿أَعُوذُ﴾</span>، وعلى المستعاذ به: <span class="font-quran text-quran-main dark:text-quran-dark">﴿رَبِّ الْفَلَقِ﴾</span>، و<span class="font-quran text-quran-main dark:text-quran-dark">﴿رَبِّ النَّاسِ﴾</span>، وعلى المستعاذ منه كذلك.</p>
+                    <p>وهذا يدل على عظم حاجة المسلم إلى هاتين السورتين كل صباح وكل مساء؛ لتكونا له حرزًا وحصنًا ومعاذًا بإذن الله. بل إن حاجة المسلم إليهما أعظم من حاجته إلى الطعام والشراب واللباس؛ لأن الإنسان قد يصبر عن هذه الأشياء يومًا أو أيامًا، أما التعوذ بالله من هذه الشرور فلا تنفك حاجة المسلم إليه في كل وقت؛ لأن هذه الشرور له بالمرصاد دائمًا.</p>
+                    <p>فإذا غفل عن ذكر الله تسلط عليه بعض هذه الشرور، وقد يكون انفكاكه عنها بعد ذلك عسيرًا أو صعبًا أو متعبًا.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">المعوذات والقلاقل</h4>
+                    <p>هاتان السورتان مع سورة الإخلاص تُسمى أيضًا: المعوذات؛ لأن المسلم يتعوذ بهذه السور الثلاث.</p>
+                    <p>وجاء في الحديث: «لم يتعوذ الناس بمثلهن».</p>
+                    <p>كما تُسمى هذه السور الثلاث أيضًا: القلاقل؛ لأنها تبدأ بلفظ: <span class="font-quran text-quran-main dark:text-quran-dark">﴿قُلْ﴾</span>.</p>
+                    <p>ومن فضائلها كذلك أنها معوذات من السحر والعين، وأنها تُقرأ في أذكار الصباح والمساء، وأذكار دبر الصلوات، وعند النوم، وغير ذلك.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">سبب النزول وما يتعلق بالسحر</h4>
+                    <p>ذكر العلماء في مناسبة السورة روايات، من أشهرها: أنه لما سحر اليهودي لبيد بن الأعصم النبي ﷺ في المدينة، أتاه جبريل بالمعوذتين فرقى النبي ﷺ بهما، فشفاه الله عز وجل.</p>
+                    <p>لكن هذا الحديث ليس فيه أنهما أُنزلتا بسبب هذه القصة، وإنما فيه أن جبريل أتى بهما فرقى بهما النبي ﷺ. والراجح أن السورتين مكيتان، نزلتا في مكة.</p>
+                    <p>ومع ذلك ينبغي التنبيه إلى أن السحر الذي أصاب النبي ﷺ لم يكن له أثر على جانب النبوة وتبليغ الوحي، وإنما كان فيما يتعلق ببشريته ﷺ؛ إذ كان يُخيَّل إليه أنه فعل الشيء ولم يكن قد فعله.</p>
+                    <p>وقيل أيضًا: إن قريشًا أرادت في مكة أن تصيب النبي ﷺ بالعين، فأنزل الله سبحانه وتعالى هاتين السورتين.</p>
+                    <p>وفي ذلك دلالة على مشروعية التعوذ بهما من كل شر: من المرض، والسحر، والعين، وأمراض الجسد، وأمراض القلب.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">عدد آيات السور الثلاث</h4>
+                    <p>سورة الفلق خمس آيات، وسورة الإخلاص قبلها أربع آيات، وسورة الناس بعدها ست آيات.</p>
+                    
+                    <div class="my-10 border-t border-gray-200 dark:border-gray-700"></div>
+
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">تفسير قوله تعالى: ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</h3>
+                    <p>في الآية الأولى يقول سبحانه وتعالى: <span class="font-quran text-quran-main dark:text-quran-dark text-xl">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</span></p>
+                    <p>ومعنى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿أَعُوذُ﴾</span> أي: أعتصم وألتجئ. أما الرب، فقد تقدم أن معناه: المالك، المربي، المتعهد، الذي ربّى خلقه بنعمه. وهنا أضاف سبحانه وتعالى الرب إلى الفلق فقال: <span class="font-quran text-quran-main dark:text-quran-dark">﴿بِرَبِّ الْفَلَقِ﴾</span>.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">معنى الفلق</h4>
+                    <p>اختلف العلماء في معنى الفلق، وذكروا عدة معانٍ، لكنها كلها ترجع إلى معنى واحد، وهو: الشق.</p>
+                    <p>فالفلق في اللغة هو الشق، يقال: فلق الشيء يفلقه فلقًا إذا شقه. ومن ذلك قوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿فَانْفَلَقَ فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ﴾</span> أي: فانشق.</p>
+                    <p>وقد كثر في اللغة العربية وفي القرآن الكريم استعمال مادة الفلق والفلق فيما يتعلق بالشق الذي يتبعه إخراج. قال تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿فَالِقُ الْإِصْبَاحِ﴾</span> أي: شاق الإصباح ومخرجه من الليل. وقال سبحانه: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَى﴾</span> أي: شاقهما ومخرجهما من أصلهما.</p>
+                    <p>وقيل: إن الفلق اسم وليس مصدرًا، أي: اسم للشيء المفلوق، فالشيء الذي وقع عليه الفلق يسمى فلقًا، فيكون بمعنى: المفلوق. وعلى هذا يكون معنى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿رَبِّ الْفَلَقِ﴾</span> أي: رب المفلوقات، ورب المخلوقات. والمعنيان -كما ترون- يرجعان إلى معنى واحد.</p>
+                    <p>وبعضهم يفسر الفلق بالليل، وهذا في الحقيقة من تفسير الشيء ببعضه. وبعضهم يفسره بالصبح؛ لأن الصبح من أعظم ما يظهر فيه معنى الانفلاق، كما قال تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿فَالِقُ الْإِصْبَاحِ﴾</span> أي: شاق الصبح ومخرجه من الليل.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">أسرار إضافة الرب إلى الفلق</h4>
+                    <p>فالمراد إذًا: الاستعاذة بالرب العظيم القادر على شق الشيء من الشيء، وإخراجه وإظهاره. فهو سبحانه يشق الصبح من الليل، ويشق الحب والنوى من البذور، ويشق العيون من الأرض، ويشق المطر من السحاب، ويشق الأولاد من الأرحام.</p>
+                    <p>والقادر على كل ذلك قادر سبحانه على أن يشق المريض من مرضه ويخرجه منه، وأن يخرج المسحور والمعيون مما هما فيه من الأذى، ومن كل شر إلى كل خير.</p>
+                    <p>ومن هنا يظهر سر إضافة الرب إلى الفلق في الآية؛ فإن فيها تفاؤلًا، وتذكيرًا بالنور بعد الظلمة، والسعة بعد الضيق، والفرج بعد الكربة، والشفاء بعد المعاناة.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">الخطاب في قوله تعالى: ﴿قُلْ أَعُوذُ﴾</h4>
+                    <p>الأصل في الخطاب بقوله: <span class="font-quran text-quran-main dark:text-quran-dark">﴿قُلْ أَعُوذُ﴾</span> أنه موجه إلى الرسول ﷺ، وأمته تبع له في ذلك.</p>
+                    <p>ولما جاء اللفظ بضمير المفرد: <span class="font-quran text-quran-main dark:text-quran-dark">﴿قُلْ أَعُوذُ﴾</span>، ولم يأت بلفظ: قل نعوذ، فإن المسلم يستشعر أنه مخاطب بهذا القرآن الكريم كما خوطب به النبي ﷺ. فالمسلم في كل زمان ومكان يستشعر أنه مخاطب ومكلف ومسؤول عن هذا القرآن الكريم.</p>
+                    <p>ولذلك يجب عليه أن يلتجئ بنفسه إلى الله سبحانه وتعالى؛ فهذه مسؤوليته الخاصة، والمهمة الملقاة على عاتقه. فقيل له: <span class="font-quran text-quran-main dark:text-quran-dark">﴿قُلْ﴾</span> أي: أنت أيها المخاطب. فإذا قيل له: ماذا تقول؟ قال: <span class="font-quran text-quran-main dark:text-quran-dark">﴿أَعُوذُ بِرَبِّ الْفَلَقِ﴾</span>، <span class="font-quran text-quran-main dark:text-quran-dark">﴿وَأَعُوذُ بِرَبِّ النَّاسِ﴾</span>.</p>
+                    <p>وفي هذا إعداد للمسلم لتحمل مسؤولية نجاة نفسه، وتحصينها، والعمل بهذا القرآن العظيم.</p>
+
+                    <div class="my-10 border-t border-gray-200 dark:border-gray-700"></div>
+
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">تفسير قوله تعالى: ﴿مِنْ شَرِّ مَا خَلَقَ﴾</h3>
+                    <p>ثم يقول سبحانه وتعالى: <span class="font-quran text-quran-main dark:text-quran-dark text-xl">﴿مِنْ شَرِّ مَا خَلَقَ﴾</span></p>
+                    <p>وهذا هو المستعاذ منه، أي: الاستعاذة برب الفلق من شر ما خلق.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">الشر ومعانيه في اللغة والقرآن</h4>
+                    <p>الشر خلاف الخير. وينبغي أن يُعلم أن كلمة الشر تأتي في القرآن الكريم ولغة العرب على وجهين:</p>
+                    <p><strong>الوجه الأول:</strong> أن تكون بمعنى خلاف الخير، كقولهم: الإصلاح خير، والإفساد شر. ومن هذا المعنى قوله تعالى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿مِنْ شَرِّ مَا خَلَقَ﴾</span>، وكذلك قوله سبحانه: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿وَيَخَافُونَ يَوْمًا كَانَ شَرُّهُ مُسْتَطِيرًا﴾</span>، وقوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿وَيَدْعُ الْإِنْسَانُ بِالشَّرِّ دُعَاءَهُ بِالْخَيْرِ﴾</span>.</p>
+                    <p><strong>أما الاستعمال الثاني:</strong> فهو أن تأتي كلمة شر بمعنى اسم التفضيل، أي بمعنى: أشرّ. كقوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿إِنَّ شَرَّ الدَّوَابِّ عِنْدَ اللَّهِ الَّذِينَ كَفَرُوا فَهُمْ لَا يُؤْمِنُونَ﴾</span> أي: إن أشرّ الدواب. وكقوله سبحانه: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿أُولَٰئِكَ شَرٌّ مَكَانًا﴾</span> أي: أشرّ مكانًا من غيرهم. وقوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿قُلْ أَؤُنَبِّئُكُمْ بِشَرٍّ مِنْ ذَٰلِكُمْ﴾</span> أي: بأشرّ من ذلك. وقوله سبحانه: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ﴾</span> أي: أشرّ البرية.</p>
+                    <p>فاستعمال كلمة شر بهذين المعنيين كثير، وكذلك كلمة خير. فتقول: هذا خير لك، بمعنى خلاف الشر. وتقول: أنا خير منك، أي: أخير منك.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">معنى قوله تعالى: ﴿مِنْ شَرِّ مَا خَلَقَ﴾</h4>
+                    <p>في قوله تعالى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿مِنْ شَرِّ مَا خَلَقَ﴾</span> أي: من شر جميع مخلوقاته؛ من الإنس، والجن، والحيوان، والجماد.</p>
+                    <p>وقوله: <span class="font-quran text-quran-main dark:text-quran-dark">﴿مَا﴾</span> لها استعمالات كثيرة في اللغة، وتحتمل في هذه الآية معنيين:</p>
+                    <ul>
+                        <li><strong>الأول:</strong> أن تكون اسمًا موصولًا بمعنى: الذي خلقه.</li>
+                        <li><strong>والثاني:</strong> أن تكون حرفًا مصدريًا، فيكون المعنى: من شر خلقه.</li>
+                    </ul>
+                    <p>وكلا المعنيين متوجهان، ويعودان في النهاية إلى معنى واحد.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">الاستعاذة العامة من جميع الشرور</h4>
+                    <p>جاءت الاستعاذة في هذه الآية استعاذة عامة تشمل كل الشرور:</p>
+                    <ul>
+                        <li>شر المخلوقات العاقلة، كالإنسان والجن، من أذاهم، ومعاصيهم، ووسوستهم.</li>
+                        <li>وشر المخلوقات غير العاقلة، كالحيوانات والجمادات.</li>
+                    </ul>
+                    <p>فالحيوانات يدخل في شرها: السم، واللدغ، والعض، والافتراس. والجمادات يدخل في شرها: الحرائق، والزلازل، والبراكين.</p>
+                    <p>ثم جاءت الآيات بعد ذلك فخصّت بعض الشرور بالذكر؛ لكثرة انتشارها، وشدة أذاها، مع أنها داخلة أصلًا في هذا العموم.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">بلاغة قوله تعالى: ﴿مِنْ شَرِّ مَا خَلَقَ﴾</h4>
+                    <p>جاء لفظ الآية في غاية البلاغة؛ إذ يستعيذ العبد من شر المخلوق بخالق المخلوق. وهذا يبعث في النفس الطمأنينة؛ ليقين العبد أن خالق هذه المخلوقات قادر على دفع شرها وحمايته منها.</p>
+                    <p>ولهذا لم يأتِ التعبير بلفظ: من شر المخلوقات، بل قال سبحانه: <span class="font-quran text-quran-main dark:text-quran-dark">﴿مِنْ شَرِّ مَا خَلَقَ﴾</span> فهو سبحانه المتحكم فيما خلق. ومعنى الآية كأنه يقول: أعوذ برب الخلق من شر الخلق.</p>
+                    <p>ونظير هذه الآية في العموم الحديث الشريف: «أعوذ بكلمات الله التامات من شر ما خلق».</p>
+
+                    <div class="my-10 border-t border-gray-200 dark:border-gray-700"></div>
+
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">تفسير قوله تعالى: ﴿وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ﴾</h3>
+                    <p>ثم قال سبحانه وتعالى: <span class="font-quran text-quran-main dark:text-quran-dark text-xl">﴿وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ﴾</span></p>
+                    <p>وهذا هو المستعاذ منه الثاني، وهو خاص بعد الاستعاذة العامة السابقة. ومعنى الآية: من شر الظلام وما يحدث فيه.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">معنى الغاسق في اللغة</h4>
+                    <p>يقال في اللغة: غسق الشيء غسقًا وغسوقًا وغسقانًا إذا أظلم. فيقال: غسق الليل: إذا أظلم. وغسق القمر: إذا أظلم بالخسوف.</p>
+                    <p>ومن ذلك قوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿أَقِمِ الصَّلَاةَ لِدُلُوكِ الشَّمْسِ إِلَىٰ غَسَقِ اللَّيْلِ﴾</span> أي: إلى ظلمة الليل. وقال الشاعر:</p>
+                    <p class="text-center font-bold">يا طيفَ هندٍ لقد أبقيتَ لي أرقًا<br>إذ جئتنا طارقًا والليلُ قد غسقَ</p>
+                    <p>أي: أظلم.</p>
+                    <p>ومن معاني مادة غسق أيضًا: السيلان. فيقال: غسق الشيء إذا سال. ومن ذلك قوله تعالى: <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿إِلَّا حَمِيمًا وَغَسَّاقًا﴾</span> فالغساق هو ما يسيل من جلود أهل النار وصديدهم. أما الغاسق في هذه السورة، فالمراد به: المظلم.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">معنى قوله: ﴿إِذَا وَقَبَ﴾ واختلاف المفسرين</h4>
+                    <p>قوله تعالى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿إِذَا وَقَبَ﴾</span> قيل: المراد بالغاسق هنا القمر. وجاء في سنن الترمذي، وصححه بعض أهل العلم، عن عائشة بنت أبي بكر رضي الله عنها: أن النبي ﷺ نظر إلى القمر فقال: «يا عائشة، استعيذي بالله من شر هذا، فإن هذا هو الغاسق إذا وقب». فعلى هذا التفسير يكون معنى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿إِذَا وَقَبَ﴾</span> أي: إذا غاب. فغياب القمر سبب لازدياد الظلمة. ويقال: وقب القمر إذا غاب. وفي الحديث: «فلما رأى الشمس قد وقبت» أي: غابت.</p>
+                    <p>وقيل: المراد بالغاسق الليل. فعلى هذا يكون معنى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿إِذَا وَقَبَ﴾</span> أي: إذا دخل وأظلم. فيقال: وقب الليل إذا دخل وأظلم.</p>
+                    <p><strong>اختلاف المفسرين واختلاف التنوع:</strong> تفسير الغاسق بالقمر هو تفسير بالسبب؛ لأن غياب القمر سبب للظلمة. وتفسيره بالليل هو تفسير بالمحل؛ لأن الليل محل الظلمة. ولهذا يجب على المفسر أن يعرف طرائق السلف في التفسير؛ فإن السلف قد يفسرون بالمثال، أو باللازم، أو بالسبب، أو بالمحل. فإذا وجدت عنهم أقوالًا متعددة، فليست بالضرورة اختلافات حقيقية، بل كثير منها من باب اختلاف التنوع.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">الاستعاذة من الظلام الحسي والمعنوي وارتباط الليل بالشرور</h4>
+                    <p>في قوله تعالى: <span class="font-quran text-quran-main dark:text-quran-dark">﴿وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ﴾</span> استعاذة من الظلام وما يقع فيه. ويشمل ذلك:</p>
+                    <ul>
+                        <li><strong>الظلام الحسي:</strong> كظلمة الليل، الغرف المظلمة، وما يكون فيها من الحيات السامة واللصوص وأهل المجون.</li>
+                        <li><strong>الظلام المعنوي:</strong> وهو أشد ضررًا، ظلام القلب بالمعاصي والغفلة.</li>
+                    </ul>
+                    <p>من تأمل وجد أن أكثر الشرور تقع في الليل. ففيه تنتشر الشياطين، وينتشر أهل الغفلة. ولهذا أمر النبي ﷺ في الحديث الصحيح بجمع الصبيان عند حلول المساء وعدم تركهم ينتشرون، وإغلاق الأبواب.</p>
+                    <p>وقد قالت العرب: "الليل أخفى للويل" أي للحرب والانتقام. وقالت: "أغدر الليل" لأنه إذا أظلم صار محلًا للغدر.</p>
+
+                    <div class="my-10 border-t border-gray-200 dark:border-gray-700"></div>
+
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">تفسير قوله تعالى: ﴿وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ﴾</h3>
+                    <p>قال تعالى في الآية الرابعة: <span class="font-quran text-quran-main dark:text-quran-dark text-xl">﴿وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ﴾</span></p>
+                    <p>وهذا هو المستعاذ منه الثالث، وهو ثاني المستعاذ منهما المخصوصين بعد الاستعاذة العامة.</p>
+                    <p>والنفَّاثات جمع نفَّاثة، وهي صيغة مبالغة من الفعل: نفثَ ينفثُ نفثًا. وصيغة نفَّاثة على وزن فعَّالة، وهي مؤنثة، ولذلك قالوا: هي الساحرة النافثة. والنفث أقل من التفل، وهو إخراج هواء من الفم بلا ريق.</p>
+                    <p>وقوله: <span class="font-quran text-quran-main dark:text-quran-dark">﴿فِي الْعُقَدِ﴾</span>، والعُقَد جمع عقدة، وهي العقد التي يعقدها السحرة من أجل السحر، وذلك بالنفث والرقية فيها. الاستعاذة هنا من السحر يشمل السحرة بكل أنواعه ذكوراً وإناثاً. وإنما نصَّت الآية على السواحر؛ لأنهنَّ أكثر استعمالًا لهذا الفعل. وقيل: أُنِّثت على معنى (الأنفس الخبيثة النفَّاثة) فيشمل الذكور والإناث.</p>
+                    <p>وفي الحديث: «من عقد عقدة ثم نفث فيها فقد سحر».</p>
+
+                    <div class="my-10 border-t border-gray-200 dark:border-gray-700"></div>
+
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">تفسير قوله تعالى: ﴿وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾</h3>
+                    <p>ثم قال سبحانه وتعالى في الآية الخامسة: <span class="font-quran text-quran-main dark:text-quran-dark text-xl">﴿وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾</span></p>
+                    <p>والحاسد اسم فاعل، وهو من كره نعمة الله على غيره وتمنى زوالها. وقوله <span class="font-quran text-quran-main dark:text-quran-dark">﴿إِذَا حَسَدَ﴾</span> مقصود، ومعناه: من شر حاسد إذا أظهر حسده وأبانه ومضى فيه؛ لأن الإنسان لا يكاد يسلم من الحسد، ولا يأثم بمجرد ما يقع في نفسه حتى يتبعه بأسباب تزيل النعمة عن أخيه (كالنظرة الحاسدة، أو التآمر).</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">خطورة الحسد ووسائل الوقاية منه</h4>
+                    <p>من عظم شر الحسد أنه أول معصية عُصي الله بها في السماء (إبليس لآدم) وفي الأرض (قابيل لهابيل). ولذلك كانت سلامة الصدور من أعظم الأمور أجرًا كما في الحديث المشهور للصحابي الذي بشره النبي ﷺ بالجنة لسلامة صدره.</p>
+                    <p>ومن وسائل السلامة من شر الحساد:</p>
+                    <ul>
+                        <li>تقوى الله والتوكل عليه.</li>
+                        <li>حفظ الله عز وجل.</li>
+                        <li>إخفاء النعمة عمن يظن أنه يحسده (كما فعل يعقوب عليه السلام).</li>
+                        <li>الإحسان إلى الحاسد لقوله تعالى <span class="font-quran text-quran-evidence dark:text-quran-evidenceDark">﴿ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ﴾</span>.</li>
+                        <li>التعوذ بالمعوذات وإدامة الاشتغال عن الحاسد.</li>
+                    </ul>
+
+                    <div class="my-10 border-t border-gray-200 dark:border-gray-700"></div>
+
+                    <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-300 mt-8 mb-4">بلاغة السورة ومناسبتها لمعنى الاستعاذة</h3>
+                    <p>هذه السورة العظيمة جاءت آياتها القصيرة مناسبة لمعنى الاستعاذة؛ فالمستعيذ يحتاج للاختصار. وفواصلها مختومة بحروف قوية مقلقلة تناسب قوة طرد الشرور.</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">التعريف والتنكير</h4>
+                    <p>لماذا عَرَّف النفاثات نكَّر الغاسق والحاسد؟ الجواب: لأن كل نفاثة بالسحر شريرة لا خير فيها، فالحكم عام. أما الغاسق (الظلام) والحاسد، فبعضه شر وبعضه خير (كالغبطة، وظلام وقت الصلاة والنوم).</p>
+                    
+                    <h4 class="text-xl font-bold mt-6 mb-3">التخصيص بعد التعميم</h4>
+                    <p>تخصيص الشرور (الغاسق، النفاثات، الحاسد) بعد التعميم (مَا خَلَقَ) يُسمى التخصيص بعد التعميم، ويدل على خطورة المخصوص وأهميته.</p>
+
+                    <h4 class="text-xl font-bold mt-6 mb-3">المعنى العام وسر ختم المصحف</h4>
+                    <p>هاتان السورتان أمرٌ للمؤمنين باللجوء إلى الله والاعتصام بكنفه من شر كل ذي شر. وفي ذلك طمأنينة للمؤمن. ومن أسرار ختم المصحف بهما أنهما دعاء واستعاذة، وهما رقية لا ينبغي للمؤمن مفارقتهما في يومه وليلته.</p>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- Theme Management --
+            const btnThemeToggle = document.getElementById('btn-theme-toggle');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+            const htmlElement = document.documentElement;
+            
+            let isDark = localStorage.getItem('theme') === 'dark' || 
+                         (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            
+            const updateThemeUI = () => {
+                if (isDark) {
+                    htmlElement.classList.add('dark');
+                    iconSun.classList.remove('hidden');
+                    iconMoon.classList.add('hidden');
+                } else {
+                    htmlElement.classList.remove('dark');
+                    iconSun.classList.add('hidden');
+                    iconMoon.classList.remove('hidden');
+                }
+            };
+            
+            updateThemeUI(); // initial
+
+            btnThemeToggle.addEventListener('click', () => {
+                isDark = !isDark;
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                updateThemeUI();
+            });
+
+            // -- Typography Scaling --
+            const btnTextInc = document.getElementById('btn-text-increase');
+            const btnTextDec = document.getElementById('btn-text-decrease');
+            const btnTextReset = document.getElementById('btn-text-reset');
+            let scaleFactor = parseFloat(localStorage.getItem('fontScale')) || 1.0;
+            
+            const updateFontScale = () => {
+                document.documentElement.style.setProperty('--scale-factor', scaleFactor);
+                localStorage.setItem('fontScale', scaleFactor);
+            };
+            updateFontScale(); // initial
+
+            btnTextInc.addEventListener('click', () => {
+                if(scaleFactor < 1.4) scaleFactor += 0.1;
+                updateFontScale();
+            });
+            btnTextDec.addEventListener('click', () => {
+                if(scaleFactor > 0.8) scaleFactor -= 0.1;
+                updateFontScale();
+            });
+            btnTextReset.addEventListener('click', () => {
+                scaleFactor = 1.0;
+                updateFontScale();
+            });
+
+            // -- Linguistic Details Toggle --
+            const btnLinguistics = document.getElementById('btn-toggle-linguistics');
+            const detailsElements = document.querySelectorAll('.linguistic-details');
+            let linguisticsOpen = localStorage.getItem('linguisticsOpen') === 'true';
+
+            const updateLinguistics = () => {
+                detailsElements.forEach(el => {
+                    if (linguisticsOpen) {
+                        el.setAttribute('open', '');
+                    } else {
+                        el.removeAttribute('open');
+                    }
+                });
+                btnLinguistics.textContent = linguisticsOpen ? 'إخفاء اللغة' : 'إظهار اللغة';
+                localStorage.setItem('linguisticsOpen', linguisticsOpen);
+            };
+            
+            // Set initial state without triggering smooth scroll or jumping
+            if(linguisticsOpen) {
+                 detailsElements.forEach(el => el.setAttribute('open', ''));
+                 btnLinguistics.textContent = 'إخفاء اللغة';
+            }
+
+            btnLinguistics.addEventListener('click', () => {
+                linguisticsOpen = !linguisticsOpen;
+                updateLinguistics();
+            });
+
+            // -- Active Navigation Link highlighting via IntersectionObserver --
+            const navLinks = document.querySelectorAll('.nav-link');
+            // We want to observe parts and specific sections
+            const sectionsToObserve = document.querySelectorAll('section[id], div[id^="sec-"]');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '-100px 0px -60% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('href') === `#${entry.target.id}`) {
+                                link.classList.add('text-indigo-600', 'dark:text-indigo-400', 'font-bold');
+                                link.classList.remove('text-apple-subtext');
+                                // Scroll nav bar to keep active item in view on mobile
+                                link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                            } else {
+                                link.classList.remove('text-indigo-600', 'dark:text-indigo-400', 'font-bold');
+                                link.classList.add('text-apple-subtext');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sectionsToObserve.forEach(sec => observer.observe(sec));
+        });
+    </script>
+</body>
+</html>
